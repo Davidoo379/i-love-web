@@ -20,5 +20,8 @@
                 "text": "\u0003"
             }
         }
-    ]
+    ],
+    "files.associations": {
+        "*.html": "nunjucks"
+    }
 }
