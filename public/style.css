@@ -215,3 +215,17 @@ main {
     background-color: rgb(62, 50, 73);
     color: rgb(53, 78, 72);
 }
+
+/* MARK: BUTTON */
+button,
+.panel {
+    background-color: #FFFFFF;
+    color: black;
+    padding: 2em;
+    margin-block: 2em;
+    border-radius: 1em;
+    clip-path: url(#pillow);
+    box-shadow: inset -.75em -.5em 1em #BFD4F3,
+        inset .75em .5em 1em #E5EFFB,
+        1.5em 1.5em 2.5em #DAE2EF;
+}
