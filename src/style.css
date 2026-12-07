@@ -229,3 +229,8 @@ button,
         inset .75em .5em 1em #E5EFFB,
         1.5em 1.5em 2.5em #DAE2EF;
 }
+
+.logging {
+    max-width: 10em;
+    background-color: pink;
+}

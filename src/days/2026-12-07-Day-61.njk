@@ -1,0 +1,28 @@
+---
+title: Day 61
+date: 2026-12-07
+summary: Javascrip properties
+
+---
+<h3>Properties logging</h3>
+<button>Press Me</button>
+<p class="logging">Result</p>
+<script>
+const button = document.querySelector("button");
+button.addEventListener("click", (event) => {
+  console.log(event.type); // "click"
+  console.log(event.target); // element clicked
+  console.log(event.timeStamp); // when element was created
+  console.log(event.screenX); // horizontale positie van de pointer
+  console.log(event); // horizontale positie van de pointer
+});
+const p = document.querySelector(".logging");
+document.addEventListener("keydown", (event) => {
+  console.log(event.type); // "click"
+  console.log(event.target); // element clicked
+  console.log(event.timeStamp); // when element was created
+  console.log(event); // horizontale positie van de pointer
+  console.log(event.key); // horizontale positie van de pointer
+  p.textContent = p.textContent + event.key;
+});
+</script>

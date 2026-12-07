@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 61</title>
+    <link rel="stylesheet" href="/i-love-web/style.css">
+    <link rel="stylesheet" href="/i-love-web/fonts.css">
+    <script src="/i-love-web/scripts/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+  <h1>Day 61</h1>
+  <nav>
+    <ul>
+      <li>
+        <a href="/i-love-web/">Home</a>
+      </li>
+      <li>
+        <a href="/i-love-web/days/">All Days</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+    <main class="day-detail" style="view-transition-name: detail;">
+  <h2>Day 61</h2>
+  <p>Dec 7, 2026</p>
+  <h3>Properties logging</h3>
+<button>Press Me</button>
+<p class="logging">Result</p>
+<script>
+const button = document.querySelector("button");
+button.addEventListener("click", (event) => {
+  console.log(event.type); // "click"
+  console.log(event.target); // element clicked
+  console.log(event.timeStamp); // when element was created
+  console.log(event.screenX); // horizontale positie van de pointer
+  console.log(event); // horizontale positie van de pointer
+});
+const p = document.querySelector(".logging");
+document.addEventListener("keydown", (event) => {
+  console.log(event.type); // "click"
+  console.log(event.target); // element clicked
+  console.log(event.timeStamp); // when element was created
+  console.log(event); // horizontale positie van de pointer
+  console.log(event.key); // horizontale positie van de pointer
+  p.textContent = p.textContent + event.key;
+});
+</script>
+
+</main>
+
+  </body>
+</html>
