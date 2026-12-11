@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form elements test page</title>
+</head>
+<body>
+
+<h1>Form elements: all elements, all attributes</h1>
+<p>Submit with GET to "#" so the serialized fields appear in the URL. Compare rendering, validation messages, pickers and submitted values across browsers.</p>
+
+<!-- ===================================================== -->
+<!-- MAIN FORM with all form-level attributes              -->
+<!-- ===================================================== -->
+<form id="main-form"
+      name="mainForm"
+      action="#"
+      method="get"
+      enctype="application/x-www-form-urlencoded"
+      accept-charset="UTF-8"
+      target="_self"
+      autocomplete="on"
+      rel="noopener">
+
+  <!-- ================= FIELDSET / LEGEND ================= -->
+  <fieldset id="fs-text" name="fsText">
+    <legend>Text-like inputs</legend>
+
+    <p>
+      <label for="in-text">text:</label>
+      <input type="text" id="in-text" name="text" value="Hello" placeholder="placeholder"
+             required minlength="2" maxlength="20" size="25" pattern="[A-Za-z ]+"
+             title="Letters and spaces only" autocomplete="name" autocapitalize="words"
+             spellcheck="true" inputmode="text" enterkeyhint="next" dirname="text.dir"
+             list="dl-browsers" tabindex="1" autofocus>
+    </p>
+    <p>
+      <label for="in-search">search:</label>
+      <input type="search" id="in-search" name="search" placeholder="Search..."
+             maxlength="50" autocomplete="off" inputmode="search" enterkeyhint="search" incremental>
+    </p>
+    <p>
+      <label for="in-tel">tel:</label>
+      <input type="tel" id="in-tel" name="tel" placeholder="+31 6 12345678"
+             pattern="[0-9+ ()-]{6,}" autocomplete="tel" inputmode="tel" maxlength="20">
+    </p>
+    <p>
+      <label for="in-url">url:</label>
+      <input type="url" id="in-url" name="url" placeholder="https://example.com"
+             autocomplete="url" inputmode="url" pattern="https://.*" size="30">
+    </p>
+    <p>
+      <label for="in-email">email:</label>
+      <input type="email" id="in-email" name="email" placeholder="you@example.com"
+             autocomplete="email" inputmode="email" multiple size="30">
+      (multiple)
+    </p>
+    <p>
+      <label for="in-password">password:</label>
+      <input type="password" id="in-password" name="password" minlength="8" maxlength="64"
+             autocomplete="new-password" placeholder="min 8 chars" passwordrules="minlength: 8;">
+    </p>
+    <p>
+      <label for="in-readonly">readonly:</label>
+      <input type="text" id="in-readonly" name="readonlyText" value="Read only value" readonly>
+    </p>
+    <p>
+      <label for="in-disabled">disabled:</label>
+      <input type="text" id="in-disabled" name="disabledText" value="Disabled value" disabled>
+    </p>
+    <p>
+      <label for="in-hidden-vis">hidden (not visible, see below):</label>
+      <input type="hidden" id="in-hidden" name="hiddenField" value="secret-value">
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-number">
+    <legend>Numeric and range inputs</legend>
+
+    <p>
+      <label for="in-number">number:</label>
+      <input type="number" id="in-number" name="number" value="5" min="0" max="100" step="5"
+             placeholder="0-100" required inputmode="numeric" autocomplete="off">
+    </p>
+    <p>
+      <label for="in-number-dec">number (decimal step):</label>
+      <input type="number" id="in-number-dec" name="numberDecimal" min="-1" max="1" step="0.01" value="0.25">
+    </p>
+    <p>
+      <label for="in-number-any">number (step any):</label>
+      <input type="number" id="in-number-any" name="numberAny" step="any" value="3.14159">
+    </p>
+    <p>
+      <label for="in-range">range:</label>
+      <input type="range" id="in-range" name="range" min="0" max="100" step="10" value="50" list="dl-ticks">
+      <output id="out-range" name="rangeOut" for="in-range">50</output>
+    </p>
+    <p>
+      <label for="in-range-v">range (vertical, where supported):</label>
+      <input type="range" id="in-range-v" name="rangeVertical" min="0" max="10" value="3"
+             orient="vertical" style="writing-mode: vertical-lr; direction: rtl;">
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-datetime">
+    <legend>Date and time inputs</legend>
+
+    <p>
+      <label for="in-date">date:</label>
+      <input type="date" id="in-date" name="date" value="2026-12-09" min="2026-01-01" max="2027-12-31" step="1" required>
+    </p>
+    <p>
+      <label for="in-time">time:</label>
+      <input type="time" id="in-time" name="time" value="10:04" min="08:00" max="18:00" step="60">
+    </p>
+    <p>
+      <label for="in-time-sec">time (seconds, step 1):</label>
+      <input type="time" id="in-time-sec" name="timeSeconds" value="10:04:30" step="1">
+    </p>
+    <p>
+      <label for="in-datetime">datetime-local:</label>
+      <input type="datetime-local" id="in-datetime" name="datetimeLocal" value="2026-12-09T10:04"
+             min="2026-01-01T00:00" max="2027-12-31T23:59" step="60">
+    </p>
+    <p>
+      <label for="in-month">month:</label>
+      <input type="month" id="in-month" name="month" value="2026-12" min="2026-01" max="2027-12">
+    </p>
+    <p>
+      <label for="in-week">week:</label>
+      <input type="week" id="in-week" name="week" value="2026-W50" min="2026-W01" max="2027-W52">
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-choice">
+    <legend>Checkboxes and radios</legend>
+
+    <p>
+      <input type="checkbox" id="in-cb1" name="checkbox" value="one" checked>
+      <label for="in-cb1">checkbox checked</label>
+    </p>
+    <p>
+      <input type="checkbox" id="in-cb2" name="checkbox" value="two">
+      <label for="in-cb2">checkbox unchecked</label>
+    </p>
+    <p>
+      <input type="checkbox" id="in-cb3" name="checkboxRequired" value="yes" required>
+      <label for="in-cb3">checkbox required</label>
+    </p>
+    <p>
+      <input type="checkbox" id="in-cb4" name="checkboxDisabled" value="x" disabled checked>
+      <label for="in-cb4">checkbox disabled checked</label>
+    </p>
+    <p>
+      <input type="checkbox" id="in-cb-indet" name="checkboxIndeterminate" value="indet">
+      <label for="in-cb-indet">checkbox indeterminate (set via script)</label>
+    </p>
+    <p>
+      <input type="checkbox" id="in-cb-switch" name="checkboxSwitch" value="on" switch>
+      <label for="in-cb-switch">checkbox switch attribute (Safari 17.4+)</label>
+    </p>
+
+    <p>
+      <input type="radio" id="in-r1" name="radio" value="a" checked>
+      <label for="in-r1">radio A (checked)</label>
+      <input type="radio" id="in-r2" name="radio" value="b">
+      <label for="in-r2">radio B</label>
+      <input type="radio" id="in-r3" name="radio" value="c" disabled>
+      <label for="in-r3">radio C (disabled)</label>
+    </p>
+    <p>
+      <input type="radio" id="in-rr1" name="radioRequired" value="x" required>
+      <label for="in-rr1">required X</label>
+      <input type="radio" id="in-rr2" name="radioRequired" value="y">
+      <label for="in-rr2">required Y</label>
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-file-color">
+    <legend>File and color</legend>
+
+    <p>
+      <label for="in-file">file:</label>
+      <input type="file" id="in-file" name="file" accept="image/*,.pdf,.txt" capture="environment" required>
+    </p>
+    <p>
+      <label for="in-file-multi">file multiple:</label>
+      <input type="file" id="in-file-multi" name="fileMultiple" multiple accept=".png,.jpg,.jpeg">
+    </p>
+    <p>
+      <label for="in-file-dir">file directory (webkitdirectory):</label>
+      <input type="file" id="in-file-dir" name="fileDirectory" webkitdirectory>
+    </p>
+    <p>
+      <label for="in-color">color:</label>
+      <input type="color" id="in-color" name="color" value="#3366cc" list="dl-colors">
+    </p>
+    <p>
+      <label for="in-color-alpha">color with alpha and colorspace:</label>
+      <input type="color" id="in-color-alpha" name="colorAlpha" value="#3366cc" alpha colorspace="display-p3">
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-textarea">
+    <legend>Textarea</legend>
+
+    <p>
+      <label for="ta-1">textarea (rows, cols, wrap soft):</label><br>
+      <textarea id="ta-1" name="textarea" rows="4" cols="40" wrap="soft"
+                placeholder="Type here..." minlength="5" maxlength="200" required
+                autocomplete="off" autocapitalize="sentences" spellcheck="true"
+                inputmode="text" enterkeyhint="enter" dirname="textarea.dir">Default text
+with a second line</textarea>
+    </p>
+    <p>
+      <label for="ta-2">textarea wrap="hard" (needs cols):</label><br>
+      <textarea id="ta-2" name="textareaHard" rows="3" cols="30" wrap="hard">A long line of text that should be hard wrapped in the submitted value when cols is set.</textarea>
+    </p>
+    <p>
+      <label for="ta-3">textarea wrap="off":</label><br>
+      <textarea id="ta-3" name="textareaOff" rows="3" cols="30" wrap="off">A long line of text that should not wrap and should scroll horizontally instead.</textarea>
+    </p>
+    <p>
+      <label for="ta-4">textarea readonly:</label><br>
+      <textarea id="ta-4" name="textareaReadonly" rows="2" cols="30" readonly>Read only</textarea>
+      <label for="ta-5">disabled:</label>
+      <textarea id="ta-5" name="textareaDisabled" rows="2" cols="30" disabled>Disabled</textarea>
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-select">
+    <legend>Select, optgroup, option, datalist</legend>
+
+    <p>
+      <label for="sel-1">select (single):</label>
+      <select id="sel-1" name="select" required autocomplete="off">
+        <option value="">-- choose --</option>
+        <option value="1">One</option>
+        <option value="2" selected>Two (selected)</option>
+        <option value="3" disabled>Three (disabled)</option>
+        <option value="4" label="Four (label attr)">Four (text)</option>
+      </select>
+    </p>
+    <p>
+      <label for="sel-2">select with optgroups:</label>
+      <select id="sel-2" name="selectGroups">
+        <optgroup label="Fruit">
+          <option value="apple">Apple</option>
+          <option value="banana">Banana</option>
+        </optgroup>
+        <optgroup label="Vegetables (disabled)" disabled>
+          <option value="carrot">Carrot</option>
+          <option value="leek">Leek</option>
+        </optgroup>
+        <optgroup label="Other">
+          <option value="bread">Bread</option>
+        </optgroup>
+      </select>
+    </p>
+    <p>
+      <label for="sel-3">select multiple, size 5:</label>
+      <select id="sel-3" name="selectMultiple" multiple size="5">
+        <option value="a" selected>Alpha</option>
+        <option value="b">Bravo</option>
+        <option value="c" selected>Charlie</option>
+        <option value="d">Delta</option>
+        <option value="e">Echo</option>
+        <option value="f">Foxtrot</option>
+      </select>
+    </p>
+    <p>
+      <label for="sel-4">select size 3 (listbox, single):</label>
+      <select id="sel-4" name="selectListbox" size="3">
+        <option value="1">Row 1</option>
+        <option value="2">Row 2</option>
+        <option value="3">Row 3</option>
+        <option value="4">Row 4</option>
+      </select>
+    </p>
+    <p>
+      <label for="sel-5">select disabled:</label>
+      <select id="sel-5" name="selectDisabled" disabled>
+        <option>Disabled select</option>
+      </select>
+    </p>
+    <p>
+      <label for="sel-6">select with hr separators and rich option content (newer browsers):</label>
+      <select id="sel-6" name="selectRich">
+        <option value="r1">Rich one</option>
+        <hr>
+        <option value="r2">Rich two</option>
+      </select>
+    </p>
+    <p>
+      <label for="in-datalist">input + datalist:</label>
+      <input type="text" id="in-datalist" name="datalistInput" list="dl-browsers" placeholder="Start typing a browser">
+      <datalist id="dl-browsers">
+        <option value="Chrome">
+        <option value="Firefox">
+        <option value="Safari">
+        <option value="Edge" label="Microsoft Edge">
+        <option value="Opera">
+        <option value="Brave" disabled>
+      </datalist>
+      <datalist id="dl-ticks">
+        <option value="0" label="0">
+        <option value="25">
+        <option value="50" label="50">
+        <option value="75">
+        <option value="100" label="100">
+      </datalist>
+      <datalist id="dl-colors">
+        <option value="#ff0000">
+        <option value="#00ff00">
+        <option value="#0000ff">
+      </datalist>
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-progress">
+    <legend>Output, progress, meter</legend>
+
+    <p>
+      <label for="out-sum">output:</label>
+      <output id="out-sum" name="sum" for="in-number in-number-dec">0</output>
+    </p>
+    <p>
+      <label for="prog-1">progress (determinate):</label>
+      <progress id="prog-1" value="40" max="100">40%</progress>
+      <label for="prog-2">indeterminate:</label>
+      <progress id="prog-2">working</progress>
+    </p>
+    <p>
+      <label for="meter-1">meter (low/high/optimum):</label>
+      <meter id="meter-1" value="6" min="0" max="10" low="3" high="8" optimum="9">6 out of 10</meter>
+      <meter id="meter-2" value="2" min="0" max="10" low="3" high="8" optimum="9">2 out of 10</meter>
+      <meter id="meter-3" value="9.5" min="0" max="10" low="3" high="8" optimum="1">9.5 out of 10</meter>
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-buttons">
+    <legend>Buttons</legend>
+
+    <p>
+      <input type="submit" id="btn-in-submit" name="inputSubmit" value="input submit">
+      <input type="reset" id="btn-in-reset" value="input reset">
+      <input type="button" id="btn-in-button" value="input button">
+      <input type="image" id="btn-in-image" name="inputImage" alt="input image submit"
+             src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='30'%3E%3Crect width='80' height='30' fill='%23cc3366'/%3E%3Ctext x='8' y='20' fill='white' font-size='14'%3Eimage%3C/text%3E%3C/svg%3E"
+             width="80" height="30" formaction="#image" formmethod="get">
+    </p>
+    <p>
+      <button type="submit" id="btn-submit" name="buttonSubmit" value="submit-value">button submit</button>
+      <button type="reset" id="btn-reset">button reset</button>
+      <button type="button" id="btn-button">button button</button>
+      <button id="btn-default" name="buttonDefault" value="default-value">button (no type = submit)</button>
+      <button type="submit" id="btn-disabled" disabled>button disabled</button>
+    </p>
+    <p>
+      <button type="submit" id="btn-formaction" formaction="#overridden-action" formmethod="get"
+              formenctype="application/x-www-form-urlencoded" formtarget="_self">
+        submit with formaction/formmethod/formenctype/formtarget
+      </button>
+      <button type="submit" id="btn-novalidate" formnovalidate>submit with formnovalidate</button>
+      <button type="submit" id="btn-newtab" formtarget="_blank">submit in new tab (formtarget=_blank)</button>
+      <button type="submit" id="btn-post" formmethod="post" formenctype="multipart/form-data" formaction="about:blank">submit POST multipart</button>
+    </p>
+    <p>
+      <button type="button" id="btn-popover" popovertarget="pop-1" popovertargetaction="toggle">popovertarget toggle</button>
+      <button type="button" id="btn-command" commandfor="dlg-1" command="show-modal">commandfor show-modal (newer browsers)</button>
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-global" disabled>
+    <legend>Disabled fieldset (all children disabled)</legend>
+    <p>
+      <label for="fs-d-in">text in disabled fieldset:</label>
+      <input type="text" id="fs-d-in" name="inDisabledFieldset" value="inside">
+      <select id="fs-d-sel" name="selInDisabledFieldset"><option>option</option></select>
+      <button type="button" id="fs-d-btn">button</button>
+    </p>
+  </fieldset>
+
+  <fieldset id="fs-global-attrs">
+    <legend>Global and ARIA attributes on controls</legend>
+    <p>
+      <label for="in-global">text with many global attributes:</label>
+      <input type="text" id="in-global" name="globalAttrs" value="global"
+             title="Title tooltip" tabindex="0" accesskey="g" lang="nl" dir="ltr"
+             translate="no" hidden="until-found" inert="" contenteditable="false"
+             draggable="true" aria-label="Aria label" aria-describedby="in-global-help"
+             aria-required="true" aria-invalid="false" data-test="data-attribute"
+             role="textbox" enterkeyhint="done" nonce="abc" is="">
+      <span id="in-global-help">Help text referenced by aria-describedby</span>
+    </p>
+    <p>
+      <label for="in-writing">autocomplete tokens:</label>
+      <input type="text" id="in-writing" name="addressLine" autocomplete="shipping street-address">
+      <input type="text" id="in-cc" name="cc" autocomplete="cc-number" inputmode="numeric">
+      <input type="text" id="in-otp" name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6">
+    </p>
+  </fieldset>
+
+  <input type="hidden" name="_charset_" value="">
+  <input type="hidden" name="_method" value="test">
+
+</form>
+
+<!-- ===================================================== -->
+<!-- ELEMENTS OUTSIDE THE FORM linked with the form attr   -->
+<!-- ===================================================== -->
+<h2>Elements outside the form, linked with form="main-form"</h2>
+<p>
+  <label for="out-in">text (form attribute):</label>
+  <input type="text" id="out-in" name="outsideText" value="outside" form="main-form">
+  <select id="out-sel" name="outsideSelect" form="main-form">
+    <option value="o1">Outside 1</option>
+    <option value="o2">Outside 2</option>
+  </select>
+  <textarea id="out-ta" name="outsideTextarea" form="main-form" rows="2" cols="20">outside textarea</textarea>
+  <button type="submit" id="out-btn" form="main-form" name="outsideButton" value="outside">submit main form from outside</button>
+</p>
+<fieldset id="fs-outside" form="main-form" name="fsOutside">
+  <legend>fieldset with form attribute</legend>
+  <input type="text" id="fs-out-in" name="fieldsetOutsideInput" value="inside fieldset outside form" form="main-form">
+</fieldset>
+
+<!-- ===================================================== -->
+<!-- SECOND FORM: POST multipart, novalidate, autocomplete off -->
+<!-- ===================================================== -->
+<h2>Second form: POST multipart, novalidate, autocomplete off</h2>
+<form id="second-form" name="secondForm" action="about:blank" method="post"
+      enctype="multipart/form-data" novalidate autocomplete="off" target="_blank">
+  <p>
+    <label for="f2-email">email (invalid allowed, novalidate):</label>
+    <input type="email" id="f2-email" name="email2" value="not-an-email" required>
+  </p>
+  <p>
+    <label for="f2-file">file:</label>
+    <input type="file" id="f2-file" name="file2">
+  </p>
+  <p>
+    <input type="submit" value="Submit (novalidate)">
+  </p>
+</form>
+
+<h2>Third form: method="dialog"</h2>
+<button type="button" id="open-dlg">Open dialog</button>
+<dialog id="dlg-1">
+  <form id="dialog-form" method="dialog">
+    <p>
+      <label for="dlg-in">Value:</label>
+      <input type="text" id="dlg-in" name="dialogValue" value="dialog input">
+    </p>
+    <button type="submit" value="ok">OK</button>
+    <button type="submit" value="cancel" formnovalidate>Cancel</button>
+  </form>
+</dialog>
+
+<div id="pop-1" popover>
+  <p>Popover content opened by popovertarget.</p>
+</div>
+
+<h2>Form-associated misc</h2>
+<p>
+  <label for="ce-1">Contenteditable (not a form control, for comparison):</label>
+  <span id="ce-1" contenteditable="true">Edit me</span>
+</p>
+<p>
+  <object id="obj-1" name="objectInForm" form="main-form" data="about:blank" type="text/html" width="100" height="30">object</object>
+  <input type="text" id="in-orphan" name="orphan" value="no form (no submission)">
+</p>
+
+<script>
+  // Indeterminate checkbox can only be set via JS
+  document.getElementById('in-cb-indet').indeterminate = true;
+
+  // Live outputs
+  var range = document.getElementById('in-range');
+  range.addEventListener('input', function () {
+    document.getElementById('out-range').value = range.value;
+  });
+  var n1 = document.getElementById('in-number');
+  var n2 = document.getElementById('in-number-dec');
+  function sum() {
+    document.getElementById('out-sum').value =
+      (parseFloat(n1.value) || 0) + (parseFloat(n2.value) || 0);
+  }
+  n1.addEventListener('input', sum);
+  n2.addEventListener('input', sum);
+  sum();
+
+  // Dialog
+  document.getElementById('open-dlg').addEventListener('click', function () {
+    document.getElementById('dlg-1').showModal();
+  });
+</script>
+
+</body>
+</html>
