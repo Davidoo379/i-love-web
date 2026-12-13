@@ -1,9 +1,51 @@
+/* MARK: CLAY TOKENS */
+/* Claymorphism: soft pastel surfaces that look puffed up, made from
+   two outer shadows (a dark one bottom-right, a light one top-left) and
+   two inner shadows that round off the edges like a pillow. */
 :root {
     color-scheme: light dark;
-    --BG-COLOR: light-dark(white, black);
-    --BG-COLOR-DARK: light-dark(rgb(216, 216, 216), rgb(42, 42, 42));
-    --BG-FONT: light-dark(black, white);
-    --BG-FONT-ACCENT: light-dark(hsl(220, 63%, 15%), rgb(98, 172, 247));
+
+    /* base colours */
+    --BG-COLOR: light-dark(#eceefb, #1d1b29);
+    --BG-COLOR-DARK: light-dark(#f7f7ff, #2a2740);
+    --BG-FONT: light-dark(#2d2645, #ece9ff);
+    --BG-FONT-ACCENT: light-dark(#5b4bd6, #b1a6ff);
+    --ON-ACCENT: light-dark(#ffffff, #1d1b29);
+
+    /* pastel tints for surfaces */
+    --LILAC: light-dark(#e3dbff, #39325a);
+    --PEACH: light-dark(#ffdccf, #4a2f3b);
+    --MINT: light-dark(#cff3e3, #213f3a);
+    --SKY: light-dark(#d4e7ff, #223753);
+    --LEMON: light-dark(#fff0c0, #443e27);
+
+    /* light and shade */
+    --SHADE: light-dark(rgb(91 75 214 / .2), rgb(0 0 0 / .55));
+    --GLOW: light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .05));
+    --INSET-SHADE: light-dark(rgb(60 40 140 / .16), rgb(0 0 0 / .4));
+    --INSET-GLOW: light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .14));
+
+    --CLAY:
+        .6rem .75rem 1.5rem var(--SHADE),
+        -.4rem -.4rem 1rem var(--GLOW),
+        inset -.35rem -.4rem .75rem var(--INSET-SHADE),
+        inset .35rem .4rem .75rem var(--INSET-GLOW);
+    --CLAY-LIFT:
+        .9rem 1.1rem 2rem var(--SHADE),
+        -.5rem -.5rem 1.25rem var(--GLOW),
+        inset -.35rem -.4rem .75rem var(--INSET-SHADE),
+        inset .35rem .4rem .75rem var(--INSET-GLOW);
+    --CLAY-PRESSED:
+        .15rem .2rem .5rem var(--SHADE),
+        inset .4rem .45rem .75rem var(--INSET-SHADE),
+        inset -.3rem -.3rem .6rem var(--INSET-GLOW);
+    --CLAY-WELL:
+        inset .3rem .35rem .6rem var(--INSET-SHADE),
+        inset -.3rem -.35rem .6rem var(--INSET-GLOW);
+
+    --RADIUS: 1.75rem;
+    --RADIUS-SMALL: 1rem;
+    --EASE: cubic-bezier(.34, 1.56, .64, 1);
 }
 
 /* MARK: STYLE RESET */
@@ -15,11 +57,6 @@
     font-size: 100%;
     scrollbar-width: none;
 }
-
-img {
-    width: 100%;
-}
-
 
 ul,
 dl,
@@ -50,19 +87,44 @@ a {
 img {
     width: 100%;
     display: block;
+    border-radius: var(--RADIUS-SMALL);
 }
 
 dt {
-    text-decoration: underline;
+    font-weight: 700;
+    color: var(--BG-FONT-ACCENT);
 }
 
+:focus-visible {
+    outline: .2rem solid var(--BG-FONT-ACCENT);
+    outline-offset: .3rem;
+    border-radius: var(--RADIUS-SMALL);
+}
+
+/* MARK: PAGE */
+body {
+    min-height: 100vh;
+    color: var(--BG-FONT);
+    background-color: var(--BG-COLOR);
+    /* a few soft blobs of colour behind everything */
+    background-image:
+        radial-gradient(40rem 30rem at 0% 0%, var(--LILAC), transparent 70%),
+        radial-gradient(35rem 30rem at 100% 15%, var(--PEACH), transparent 70%),
+        radial-gradient(40rem 35rem at 50% 100%, var(--MINT), transparent 70%);
+    background-attachment: fixed;
+    line-height: 1.5;
+}
 
 /* MARK: TYPOGRAPHY */
 h1 {
     text-align: center;
-    font-size: 2rem;
+    font-size: clamp(2rem, 6vw, 3.25rem);
     padding: 1rem;
     color: var(--BG-FONT-ACCENT);
+    /* a little extruded, like the letters are made of clay too */
+    text-shadow:
+        .06em .08em 0 var(--LILAC),
+        .1em .16em .3em var(--SHADE);
 }
 
 h2 {
@@ -72,7 +134,7 @@ h2 {
 }
 
 h3 {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     font-size: 1.5rem;
 }
 
@@ -86,13 +148,24 @@ a {
     color: var(--BG-FONT);
 }
 
-
+code {
+    padding: .15em .5em;
+    border-radius: .6em;
+    background-color: var(--BG-COLOR);
+    box-shadow: var(--CLAY-WELL);
+}
 
 /* MARK: HEADER */
 header {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding-block: 1.5rem .5rem;
+
     nav {
         ul {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             gap: 1rem;
 
@@ -100,12 +173,53 @@ header {
                 border-radius: 9999px;
 
                 a {
-                    font-size: 1.5rem;
-                    text-decoration: underline;
+                    display: block;
+                    font-size: 1.25rem;
+                    padding: .5em 1.4em;
+                    border-radius: 9999px;
+                    background-color: var(--BG-COLOR-DARK);
+                    box-shadow: var(--CLAY);
+                    color: var(--BG-FONT-ACCENT);
                 }
             }
         }
     }
+}
+
+/* MARK: CLAY MOTION */
+/* Everything you can click puffs up on hover and squishes when pressed. */
+@media (prefers-reduced-motion: no-preference) {
+
+    header nav a,
+    .jump a,
+    .card,
+    .ranking a,
+    .discoveries a,
+    .timeline a,
+    .month summary,
+    button,
+    input[type="submit"],
+    input[type="button"] {
+        transition:
+            translate .35s var(--EASE),
+            scale .35s var(--EASE),
+            box-shadow .35s ease,
+            background-color .2s ease,
+            color .2s ease;
+    }
+}
+
+:is(header nav a, .jump a, .ranking a, .discoveries a, button, input[type="submit"], input[type="button"]):is(:hover, :focus-visible),
+a:is(:hover, :focus-visible) > .card {
+    translate: 0 -.25rem;
+    box-shadow: var(--CLAY-LIFT);
+}
+
+:is(header nav a, .jump a, .ranking a, .discoveries a, button, input[type="submit"], input[type="button"]):active,
+a:active > .card {
+    translate: 0 .1rem;
+    scale: .98;
+    box-shadow: var(--CLAY-PRESSED);
 }
 
 /* MARK: CARDS */
@@ -116,60 +230,92 @@ main {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
         justify-content: center;
-        gap: 1rem;
+        gap: 2rem 1.5rem;
+
+        > li {
+            --tint: var(--LILAC);
+        }
+
+        > li:nth-child(5n + 2) {
+            --tint: var(--PEACH);
+        }
+
+        > li:nth-child(5n + 3) {
+            --tint: var(--MINT);
+        }
+
+        > li:nth-child(5n + 4) {
+            --tint: var(--SKY);
+        }
+
+        > li:nth-child(5n + 5) {
+            --tint: var(--LEMON);
+        }
+
+        a {
+            display: block;
+            border-radius: var(--RADIUS);
+        }
 
         article {
-            padding: 1rem;
-            border-radius: 0em 1em 1em 1em;
+            display: flex;
+            flex-direction: column;
+            padding: 2.25rem 1.5rem 1.5rem;
+            border-radius: var(--RADIUS);
             aspect-ratio: 3/2;
             scrollbar-width: none;
             place-self: center;
-            width: 80%;
+            width: 90%;
+            margin-inline: auto;
             position: relative;
-            margin-top: 3em;
-            background-color: var(--BG-COLOR-DARK);
-            overflow-x: clip;
+            margin-top: 1.5em;
+            background-color: var(--tint, var(--BG-COLOR-DARK));
+            box-shadow: var(--CLAY);
 
+            /* the day name sits on the card like a little clay sticker */
             h2 {
-                border-radius: 1em 1em 0em 0em;
-                background-color: var(--BG-COLOR-DARK);
                 position: absolute;
-                bottom: 100%;
-                left: 0;
-                width: 5em;
+                top: 0;
+                left: 1.25rem;
+                translate: 0 -50%;
+                min-width: 5em;
+                padding: .3em 1em;
+                font-size: 1.25rem;
                 text-align: center;
+                border-radius: 9999px;
+                background-color: var(--BG-COLOR-DARK);
+                box-shadow: var(--CLAY);
             }
 
-
             p {
-                display: grid;
-
                 &.date {
-                    padding-top: 0em;
-                    place-self: end;
+                    align-self: flex-end;
+                    font-size: .875rem;
+                    opacity: .75;
                 }
 
                 &.summary {
-                    display: block;
-                    place-content: end start;
-                    text-transform: uppercase;
-                    height: 100%;
-                    font-weight: 700;
-                    font-size: 2em;
-                    text-overflow: ellipsis;
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    -webkit-line-clamp: 3;
                     line-clamp: 3;
+                    overflow: hidden;
+                    margin-top: auto;
+                    text-transform: uppercase;
+                    font-weight: 700;
+                    font-size: 1.75em;
+                    line-height: 1.15;
                 }
             }
         }
     }
-
 }
 
 /* MARK: HOME */
 .home {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    gap: 3.5rem;
     max-width: 75rem;
     margin-inline: auto;
 
@@ -180,15 +326,17 @@ main {
     .section-title {
         font-size: 2rem;
         padding-inline: 0;
+        margin-bottom: .25rem;
     }
 
     .section-intro {
         opacity: .75;
-        margin-bottom: 1rem;
+        margin-bottom: 1.25rem;
     }
 
     a:hover,
     a:focus-visible {
+
         .summary,
         strong,
         .discovery {
@@ -201,18 +349,26 @@ main {
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: 1rem;
+    gap: 1.5rem;
 
     p {
-        background-color: var(--BG-COLOR-DARK);
-        border-radius: 1em;
-        padding: 1rem;
+        background-color: var(--tint, var(--BG-COLOR-DARK));
+        border-radius: var(--RADIUS);
+        padding: 1.5rem 1rem;
         text-align: center;
+        box-shadow: var(--CLAY);
     }
+
+    p:nth-child(1) { --tint: var(--LILAC); }
+    p:nth-child(2) { --tint: var(--PEACH); }
+    p:nth-child(3) { --tint: var(--MINT); }
+    p:nth-child(4) { --tint: var(--LEMON); }
 
     strong {
         display: block;
-        font-size: 2.5rem;
+        font-family: 'MadimiOne', sans-serif;
+        font-size: 2.75rem;
+        line-height: 1.1;
         color: var(--BG-FONT-ACCENT);
     }
 }
@@ -222,21 +378,16 @@ main {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: .5rem;
+    gap: 1rem;
 
     a {
         display: block;
-        padding: .5em 1em;
+        padding: .6em 1.4em;
         border-radius: 9999px;
-        border: 2px solid var(--BG-FONT-ACCENT);
+        background-color: var(--BG-COLOR-DARK);
+        box-shadow: var(--CLAY);
         color: var(--BG-FONT-ACCENT);
         font-weight: 700;
-
-        &:hover,
-        &:focus-visible {
-            background-color: var(--BG-FONT-ACCENT);
-            color: var(--BG-COLOR);
-        }
     }
 }
 
@@ -245,24 +396,35 @@ main {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: .75rem;
+    gap: 1.25rem;
 
     a {
         display: grid;
-        grid-template-columns: 3rem 1fr auto;
+        grid-template-columns: 3.5rem 1fr auto;
         align-items: center;
-        gap: .25rem 1rem;
-        padding: 1rem;
-        border-radius: 1em;
+        gap: .5rem 1rem;
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--RADIUS);
         background-color: var(--BG-COLOR-DARK);
+        box-shadow: var(--CLAY);
     }
 
     .rank {
-        font-size: 2rem;
-        font-weight: 700;
-        text-align: center;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        font-family: 'MadimiOne', sans-serif;
+        font-size: 1.75rem;
+        border-radius: 50%;
+        background-color: var(--LILAC);
+        box-shadow: var(--CLAY);
         color: var(--BG-FONT-ACCENT);
     }
+
+    li:nth-child(2) .rank { background-color: var(--PEACH); }
+    li:nth-child(3) .rank { background-color: var(--MINT); }
+    li:nth-child(4) .rank { background-color: var(--SKY); }
+    li:nth-child(5) .rank { background-color: var(--LEMON); }
 
     .ranking-text {
         display: flex;
@@ -272,6 +434,7 @@ main {
         span {
             text-transform: uppercase;
             font-size: .875rem;
+            opacity: .8;
         }
     }
 
@@ -280,12 +443,26 @@ main {
         white-space: nowrap;
     }
 
+    /* a pressed-in groove with a puffy bar inside */
     .bar {
         grid-column: 2 / -1;
-        height: .4rem;
-        width: var(--size);
+        height: .75rem;
         border-radius: 9999px;
-        background-color: var(--BG-FONT-ACCENT);
+        background-color: var(--BG-COLOR);
+        box-shadow: var(--CLAY-WELL);
+
+        &::before {
+            content: "";
+            display: block;
+            height: 100%;
+            width: var(--size);
+            min-width: .75rem;
+            border-radius: inherit;
+            background-color: var(--BG-FONT-ACCENT);
+            box-shadow:
+                inset -.15rem -.2rem .3rem rgb(0 0 0 / .2),
+                inset .15rem .2rem .3rem rgb(255 255 255 / .45);
+        }
     }
 }
 
@@ -293,7 +470,15 @@ main {
 .discoveries {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 1rem;
+    gap: 1.5rem;
+
+    > li {
+        --tint: var(--MINT);
+    }
+
+    > li:nth-child(4n + 2) { --tint: var(--SKY); }
+    > li:nth-child(4n + 3) { --tint: var(--LEMON); }
+    > li:nth-child(4n + 4) { --tint: var(--PEACH); }
 
     a {
         display: flex;
@@ -301,10 +486,10 @@ main {
         justify-content: space-between;
         gap: 1rem;
         height: 100%;
-        padding: 1.25rem;
-        border-radius: 1em;
-        background-color: var(--BG-COLOR-DARK);
-        border-left: .4rem solid var(--BG-FONT-ACCENT);
+        padding: 1.5rem;
+        border-radius: var(--RADIUS);
+        background-color: var(--tint);
+        box-shadow: var(--CLAY);
     }
 
     .discovery {
@@ -325,39 +510,55 @@ main {
 
 /* timeline per month */
 .month {
-    border-top: 2px solid var(--BG-COLOR-DARK);
+    padding-inline: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--RADIUS);
+    background-color: var(--BG-COLOR-DARK);
+    box-shadow: var(--CLAY);
 
     summary {
         cursor: pointer;
-        padding-block: 1rem;
+        padding: 1.25rem .75rem;
+        font-family: 'MadimiOne', sans-serif;
         font-size: 1.25rem;
-        font-weight: 700;
         color: var(--BG-FONT-ACCENT);
 
         span {
+            margin-left: .5rem;
+            padding: .15em .75em;
+            border-radius: 9999px;
+            font-family: 'Iconsolata', sans-serif;
             font-size: .875rem;
-            font-weight: 400;
             color: var(--BG-FONT);
-            opacity: .75;
+            background-color: var(--BG-COLOR);
+            box-shadow: var(--CLAY-WELL);
         }
     }
 }
 
 .timeline {
     list-style: none;
-    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding-bottom: 1rem;
 
     a {
         display: grid;
         grid-template-columns: 5rem 7rem 1fr auto;
         align-items: baseline;
         gap: .5rem 1rem;
-        padding: .6rem .75rem;
-        border-radius: .5em;
+        padding: .7rem 1rem;
+        border-radius: var(--RADIUS-SMALL);
 
         &:hover,
         &:focus-visible {
-            background-color: var(--BG-COLOR-DARK);
+            background-color: var(--LILAC);
+            box-shadow: var(--CLAY);
+        }
+
+        &:active {
+            box-shadow: var(--CLAY-PRESSED);
         }
     }
 
@@ -382,6 +583,10 @@ main {
 @media (width < 40rem) {
     main {
         padding: 1rem;
+    }
+
+    main .card-grid article {
+        width: 100%;
     }
 
     .timeline a {
@@ -416,6 +621,7 @@ main {
    so the card opens up like a window instead of stretching. */
 ::view-transition-image-pair(detail) {
     overflow: clip;
+    border-radius: var(--RADIUS);
 }
 
 ::view-transition-old(detail),
@@ -432,20 +638,38 @@ main {
 /* MARK: DAY DETAILS */
 .day-detail {
     view-transition-name: detail;
-    background-color: var(--BG-COLOR-DARK);
-    margin-top: 3em;
+    max-width: 60rem;
+    min-height: 100vh;
+    margin: 3em auto 2rem;
+    padding: 2.5rem 2rem 2rem;
     position: relative;
-    height: 100vh;
+    border-radius: var(--RADIUS);
+    background-color: var(--BG-COLOR-DARK);
+    box-shadow: var(--CLAY);
 
     h2 {
         view-transition-name: day-tab;
-        border-radius: 1em 1em 0em 0em;
-        background-color: var(--BG-COLOR-DARK);
         position: absolute;
-        bottom: 100%;
-        left: 0;
-        width: 5em;
+        top: 0;
+        left: 1.5rem;
+        translate: 0 -50%;
+        min-width: 5em;
+        padding: .3em 1em;
+        font-size: 1.25rem;
         text-align: center;
+        border-radius: 9999px;
+        background-color: var(--LILAC);
+        box-shadow: var(--CLAY);
+    }
+
+    > p:first-of-type {
+        font-size: .875rem;
+        opacity: .75;
+    }
+
+    h3 {
+        color: var(--BG-FONT-ACCENT);
+        margin-bottom: .5rem;
     }
 
     ol,
@@ -453,14 +677,55 @@ main {
     dl {
         display: flex;
         flex-direction: column;
-        gap: 0;
+        gap: .4rem;
+        padding: 1rem 1.25rem;
+        border-radius: var(--RADIUS-SMALL);
+        background-color: var(--BG-COLOR);
+        box-shadow: var(--CLAY-WELL);
         list-style-type: disc;
         list-style-position: inside;
 
         li {
-            padding-block: o;
+            padding-block: 0;
         }
     }
+
+    dd {
+        margin-bottom: .5rem;
+    }
+
+    a {
+        color: var(--BG-FONT-ACCENT);
+        text-decoration: underline;
+        text-decoration-thickness: .12em;
+        text-underline-offset: .2em;
+    }
+
+    img {
+        box-shadow: var(--CLAY);
+    }
+}
+
+/* MARK: FORMS */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+select,
+textarea {
+    font: inherit;
+    color: var(--BG-FONT);
+    padding: .7em 1.1em;
+    border-radius: var(--RADIUS-SMALL);
+    background-color: var(--BG-COLOR);
+    box-shadow: var(--CLAY-WELL);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+    accent-color: var(--BG-FONT-ACCENT);
+}
+
+form {
+    margin-block: 1rem;
 }
 
 .good-colors {
@@ -473,21 +738,43 @@ main {
     color: rgb(53, 78, 72);
 }
 
+.good-colors,
+.bad-colors {
+    padding: .5em 1em;
+    border-radius: var(--RADIUS-SMALL);
+    box-shadow: var(--CLAY);
+}
+
 /* MARK: BUTTON */
 button,
+input[type="submit"],
+input[type="button"],
 .panel {
-    background-color: #FFFFFF;
-    color: black;
+    background-color: var(--BG-COLOR-DARK);
+    color: var(--BG-FONT);
+    padding: 1em 2em;
+    margin-block: 1.5em;
+    border-radius: var(--RADIUS);
+    box-shadow: var(--CLAY);
+}
+
+button,
+input[type="submit"],
+input[type="button"] {
+    font-size: 1.1rem;
+    color: var(--ON-ACCENT);
+    background-color: var(--BG-FONT-ACCENT);
+}
+
+.panel {
     padding: 2em;
-    margin-block: 2em;
-    border-radius: 1em;
-    clip-path: url(#pillow);
-    box-shadow: inset -.75em -.5em 1em #BFD4F3,
-        inset .75em .5em 1em #E5EFFB,
-        1.5em 1.5em 2.5em #DAE2EF;
+    background-color: var(--SKY);
 }
 
 .logging {
     max-width: 10em;
-    background-color: pink;
+    padding: .75em 1.25em;
+    border-radius: var(--RADIUS-SMALL);
+    background-color: var(--PEACH);
+    box-shadow: var(--CLAY-WELL);
 }
