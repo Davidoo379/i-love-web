@@ -397,23 +397,48 @@ main {
     }
 }
 
-/* MARK: DAY DETAILS */
-@view-transition {
-    navigation: auto;
+/* MARK: PAGE TRANSITIONS */
+/* script.js names the clicked card "detail"; the day page's main has the
+   same name, so the browser morphs one into the other. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
 }
 
+::view-transition-group(detail),
+::view-transition-group(day-tab) {
+    animation-duration: .5s;
+    animation-timing-function: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* Keep both snapshots at their real size and clip them to the growing box,
+   so the card opens up like a window instead of stretching. */
+::view-transition-image-pair(detail) {
+    overflow: clip;
+}
+
+::view-transition-old(detail),
+::view-transition-new(detail) {
+    height: 100%;
+    object-fit: none;
+    object-position: left top;
+}
+
+::view-transition-old(detail) {
+    animation-duration: .2s;
+}
+
+/* MARK: DAY DETAILS */
 .day-detail {
-
-    &::view-transition {
-        animation-duration: 0.8s;
-    }
-
+    view-transition-name: detail;
     background-color: var(--BG-COLOR-DARK);
     margin-top: 3em;
     position: relative;
     height: 100vh;
 
     h2 {
+        view-transition-name: day-tab;
         border-radius: 1em 1em 0em 0em;
         background-color: var(--BG-COLOR-DARK);
         position: absolute;

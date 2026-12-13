@@ -6,7 +6,9 @@
     <title>Day 8</title>
     <link rel="stylesheet" href="/i-love-web/style.css">
     <link rel="stylesheet" href="/i-love-web/fonts.css">
-    <script src="/i-love-web/scripts/script.js" defer></script>
+    <script src="/i-love-web/scripts/script.js"></script>
+    <!-- Wait for the whole page before the first paint, so page transitions can find their cards -->
+    <link rel="expect" href="#page-end" blocking="render">
   </head>
   <body>
     <header>
@@ -23,7 +25,7 @@
   </nav>
 </header>
 
-    <main class="day-detail" style="view-transition-name: detail;">
+    <main class="day-detail">
   <h2>Day 8</h2>
   <p>Sep 9, 2026</p>
   
@@ -35,5 +37,6 @@
 
 </main>
 
+    <div id="page-end"></div>
   </body>
 </html>
