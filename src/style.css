@@ -102,6 +102,12 @@ dt {
 }
 
 /* MARK: PAGE */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
     min-height: 100vh;
     color: var(--BG-FONT);
