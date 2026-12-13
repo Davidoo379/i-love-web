@@ -3,19 +3,94 @@ title: David's Digital Garden
 layout: "base.njk"
 
 ---
-<main>
-  <h2>Favorite Days</h2>
-  <ul>
-    {%- for day in collections.favorite | reverse -%}
-      <li>
-        <a href="{{ day.url | url}}">
-          <article id="card">
-            <h2>{{ day.data.title }}</h2>
-            <p class="date">{{ day.data.date | dayDate }}</p>
-            <p class="summary">{{ day.data.summary }}</p>
-          </article>
-        </a>
-      </li>
-    {%- endfor -%}
-  </ul>
+{%- set favorites = collections.favorite | reverse -%}
+{%- set discoveries = collections.day | withField("discovery") | reverse -%}
+{%- set biggestDays = collections.day | biggest(5) -%}
+{%- set maxWords = biggestDays[0].words -%}
+
+<main class="home">
+
+  <section class="stats" aria-label="Garden in numbers">
+    <p><strong>{{ collections.day | length }}</strong> days logged</p>
+    <p><strong>{{ collections.day | totalWords }}</strong> words written</p>
+    <p><strong>{{ favorites | length }}</strong> favorites</p>
+    <p><strong>{{ discoveries | length }}</strong> discoveries</p>
+  </section>
+
+  <nav class="jump" aria-label="On this page">
+    <ul>
+      <li><a href="#favorites">Favorites</a></li>
+      <li><a href="#biggest">Biggest days</a></li>
+      <li><a href="#discoveries">Discoveries</a></li>
+      <li><a href="#timeline">All days</a></li>
+    </ul>
+  </nav>
+
+  <section id="favorites" aria-labelledby="favorites-title">
+    <h2 id="favorites-title" class="section-title">Favorite days</h2>
+    <ul class="card-grid">
+      {%- for day in favorites -%}
+        {% include "card.njk" %}
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section id="biggest" aria-labelledby="biggest-title">
+    <h2 id="biggest-title" class="section-title">Biggest days</h2>
+    <p class="section-intro">The days with the most notes.</p>
+    <ol class="ranking">
+      {%- for item in biggestDays -%}
+        <li>
+          <a href="{{ item.day.url | url }}">
+            <span class="rank">{{ loop.index }}</span>
+            <span class="ranking-text">
+              <strong>{{ item.day.data.title }}</strong>
+              <span>{{ item.day.data.summary }}</span>
+            </span>
+            <span class="words">{{ item.words }} words</span>
+            <span class="bar" style="--size: {{ (item.words / maxWords * 100) | round }}%"></span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </section>
+
+  <section id="discoveries" aria-labelledby="discoveries-title">
+    <h2 id="discoveries-title" class="section-title">Special discoveries</h2>
+    <p class="section-intro">Moments where something new clicked.</p>
+    <ul class="discoveries">
+      {%- for day in discoveries -%}
+        <li>
+          <a href="{{ day.url | url }}">
+            <p class="discovery">{{ day.data.discovery }}</p>
+            <p class="meta">{{ day.data.title }} · {{ day.data.date | dayDate }}</p>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section id="timeline" aria-labelledby="timeline-title">
+    <h2 id="timeline-title" class="section-title">All days</h2>
+    {%- for month in collections.day | byMonth %}
+      <details class="month" {% if loop.first %}open{% endif %}>
+        <summary>{{ month.label }} <span>{{ month.days | length }} {{ "day" if month.days | length == 1 else "days" }}</span></summary>
+        <ol class="timeline">
+          {%- for day in month.days -%}
+            {%- set words = day | wordCount -%}
+            <li {% if words < 5 %}class="is-empty"{% endif %}>
+              <a href="{{ day.url | url }}">
+                <span class="title">{{ day.data.title }}</span>
+                <time datetime="{{ day.date.toISOString() }}">{{ day.data.date | dayDate }}</time>
+                <span class="summary">{{ day.data.summary }}</span>
+                {%- if "favorite" in day.data.tags %}<span class="badge" title="Favorite">★</span>{% endif -%}
+                {%- if day.data.discovery %}<span class="badge" title="Discovery">✦</span>{% endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </details>
+    {%- endfor %}
+  </section>
+
 </main>

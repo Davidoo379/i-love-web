@@ -1,4 +1,4 @@
-const cards = document.querySelectorAll("#card");
+const cards = document.querySelectorAll(".card");
 
 cards.forEach((card, index) => {
     card.addEventListener('click', setTransitionName());

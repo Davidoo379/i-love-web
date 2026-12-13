@@ -112,7 +112,7 @@ header {
 main {
     padding: 2rem;
 
-    >ul {
+    .card-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
         justify-content: center;
@@ -163,6 +163,238 @@ main {
         }
     }
 
+}
+
+/* MARK: HOME */
+.home {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: 75rem;
+    margin-inline: auto;
+
+    section {
+        scroll-margin-top: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        padding-inline: 0;
+    }
+
+    .section-intro {
+        opacity: .75;
+        margin-bottom: 1rem;
+    }
+
+    a:hover,
+    a:focus-visible {
+        .summary,
+        strong,
+        .discovery {
+            color: var(--BG-FONT-ACCENT);
+        }
+    }
+}
+
+/* stats strip */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+
+    p {
+        background-color: var(--BG-COLOR-DARK);
+        border-radius: 1em;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    strong {
+        display: block;
+        font-size: 2.5rem;
+        color: var(--BG-FONT-ACCENT);
+    }
+}
+
+/* jump links */
+.jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+
+    a {
+        display: block;
+        padding: .5em 1em;
+        border-radius: 9999px;
+        border: 2px solid var(--BG-FONT-ACCENT);
+        color: var(--BG-FONT-ACCENT);
+        font-weight: 700;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--BG-FONT-ACCENT);
+            color: var(--BG-COLOR);
+        }
+    }
+}
+
+/* biggest days ranking */
+.ranking {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+
+    a {
+        display: grid;
+        grid-template-columns: 3rem 1fr auto;
+        align-items: center;
+        gap: .25rem 1rem;
+        padding: 1rem;
+        border-radius: 1em;
+        background-color: var(--BG-COLOR-DARK);
+    }
+
+    .rank {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+        color: var(--BG-FONT-ACCENT);
+    }
+
+    .ranking-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+
+        span {
+            text-transform: uppercase;
+            font-size: .875rem;
+        }
+    }
+
+    .words {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .bar {
+        grid-column: 2 / -1;
+        height: .4rem;
+        width: var(--size);
+        border-radius: 9999px;
+        background-color: var(--BG-FONT-ACCENT);
+    }
+}
+
+/* special discoveries */
+.discoveries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+
+    a {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        height: 100%;
+        padding: 1.25rem;
+        border-radius: 1em;
+        background-color: var(--BG-COLOR-DARK);
+        border-left: .4rem solid var(--BG-FONT-ACCENT);
+    }
+
+    .discovery {
+        font-size: 1.25rem;
+        font-weight: 700;
+
+        &::before {
+            content: "✦ ";
+            color: var(--BG-FONT-ACCENT);
+        }
+    }
+
+    .meta {
+        font-size: .875rem;
+        opacity: .75;
+    }
+}
+
+/* timeline per month */
+.month {
+    border-top: 2px solid var(--BG-COLOR-DARK);
+
+    summary {
+        cursor: pointer;
+        padding-block: 1rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--BG-FONT-ACCENT);
+
+        span {
+            font-size: .875rem;
+            font-weight: 400;
+            color: var(--BG-FONT);
+            opacity: .75;
+        }
+    }
+}
+
+.timeline {
+    list-style: none;
+    margin-bottom: 1rem;
+
+    a {
+        display: grid;
+        grid-template-columns: 5rem 7rem 1fr auto;
+        align-items: baseline;
+        gap: .5rem 1rem;
+        padding: .6rem .75rem;
+        border-radius: .5em;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--BG-COLOR-DARK);
+        }
+    }
+
+    .title {
+        font-weight: 700;
+    }
+
+    time {
+        font-size: .875rem;
+        opacity: .75;
+    }
+
+    .badge {
+        color: var(--BG-FONT-ACCENT);
+    }
+
+    .is-empty a {
+        opacity: .45;
+    }
+}
+
+@media (width < 40rem) {
+    main {
+        padding: 1rem;
+    }
+
+    .timeline a {
+        grid-template-columns: 1fr auto;
+
+        time {
+            grid-row: 2;
+        }
+
+        .summary {
+            grid-column: 1 / -1;
+        }
+    }
 }
 
 /* MARK: DAY DETAILS */
