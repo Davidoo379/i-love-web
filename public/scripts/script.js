@@ -1,3 +1,48 @@
+// MARK: STYLE TOGGLE
+// Switches the whole site between claymorphism and glassmorphism by setting
+// data-style="glass" on <html>; style.css swaps its tokens on that attribute.
+// It runs right away in <head>, so a saved choice is there before the first
+// paint and the page never flashes in the other style.
+
+const STYLE_KEY = "site-style";
+
+function savedStyle() {
+    try {
+        return localStorage.getItem(STYLE_KEY);
+    } catch {
+        return null;
+    }
+}
+
+function applyStyle(style) {
+    if (style === "glass") {
+        document.documentElement.dataset.style = "glass";
+    } else {
+        delete document.documentElement.dataset.style;
+    }
+    const toggle = document.querySelector(".style-toggle");
+    if (toggle) toggle.setAttribute("aria-pressed", String(style === "glass"));
+}
+
+applyStyle(savedStyle());
+
+// The button stays hidden without JavaScript, because it would do nothing.
+document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.querySelector(".style-toggle");
+    if (!toggle) return;
+    toggle.hidden = false;
+    applyStyle(savedStyle());
+});
+
+document.addEventListener("click", (event) => {
+    if (!event.target.closest(".style-toggle")) return;
+    const style = document.documentElement.dataset.style === "glass" ? "clay" : "glass";
+    applyStyle(style);
+    try {
+        localStorage.setItem(STYLE_KEY, style);
+    } catch {}
+});
+
 // MARK: PAGE TRANSITIONS
 // Cross-document view transitions: the day card you click grows into the
 // day page, and shrinks back into the same card when you go back.

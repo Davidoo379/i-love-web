@@ -43,9 +43,64 @@
         inset .3rem .35rem .6rem var(--INSET-SHADE),
         inset -.3rem -.35rem .6rem var(--INSET-GLOW);
 
+    --PAGE-BG: light-dark(#eceefb, #1d1b29);
+    --BLOB-1: var(--LILAC);
+    --BLOB-2: var(--PEACH);
+    --BLOB-3: var(--MINT);
+    --TITLE-SHADOW:
+        .06em .08em 0 var(--LILAC),
+        .1em .16em .3em var(--SHADE);
+    --BLUR: none;
+
     --RADIUS: 1.75rem;
     --RADIUS-SMALL: 1rem;
     --EASE: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* MARK: GLASS TOKENS */
+/* Glassmorphism: the toggle in the header puts data-style="glass" on <html>.
+   It swaps the same tokens, so every component follows without its own rules:
+   see-through frosted surfaces, a thin light edge and one soft drop shadow,
+   over brighter colour blobs so there is something to blur. */
+[data-style="glass"] {
+    --PAGE-BG: light-dark(#e9ecf8, #12111c);
+    --BLOB-1: light-dark(#b9a4ff, #5a3fd6);
+    --BLOB-2: light-dark(#ffb199, #b5476b);
+    --BLOB-3: light-dark(#8ee6c9, #1e8a78);
+
+    --BG-COLOR: light-dark(rgb(255 255 255 / .3), rgb(255 255 255 / .06));
+    --BG-COLOR-DARK: light-dark(rgb(255 255 255 / .4), rgb(255 255 255 / .08));
+    --LILAC: light-dark(rgb(227 219 255 / .55), rgb(140 120 255 / .16));
+    --PEACH: light-dark(rgb(255 220 207 / .55), rgb(255 140 120 / .14));
+    --MINT: light-dark(rgb(207 243 227 / .55), rgb(100 230 190 / .12));
+    --SKY: light-dark(rgb(212 231 255 / .55), rgb(110 170 255 / .14));
+    --LEMON: light-dark(rgb(255 240 192 / .6), rgb(255 220 110 / .12));
+
+    --EDGE: light-dark(rgb(255 255 255 / .7), rgb(255 255 255 / .16));
+    --DROP: light-dark(rgb(40 30 110 / .14), rgb(0 0 0 / .45));
+
+    --CLAY:
+        inset 0 0 0 1px var(--EDGE),
+        0 .5rem 2rem var(--DROP);
+    --CLAY-LIFT:
+        inset 0 0 0 1px var(--EDGE),
+        0 1rem 2.5rem var(--DROP);
+    --CLAY-PRESSED:
+        inset 0 0 0 1px var(--EDGE),
+        0 .2rem .75rem var(--DROP);
+    --CLAY-WELL:
+        inset 0 0 0 1px var(--EDGE),
+        inset 0 .15rem .4rem var(--DROP);
+
+    --TITLE-SHADOW: 0 .1em .4em var(--DROP);
+    --BLUR: blur(1rem) saturate(1.6);
+    --RADIUS: 1.5rem;
+}
+
+/* only the surfaces get the frosted blur */
+:is(header nav a, .jump a, .card, .stats p, .ranking a,
+    .discoveries a, .month, .day-detail, .panel, button) {
+    backdrop-filter: var(--BLUR);
 }
 
 /* MARK: STYLE RESET */
@@ -111,12 +166,12 @@ dt {
 body {
     min-height: 100vh;
     color: var(--BG-FONT);
-    background-color: var(--BG-COLOR);
+    background-color: var(--PAGE-BG);
     /* a few soft blobs of colour behind everything */
     background-image:
-        radial-gradient(40rem 30rem at 0% 0%, var(--LILAC), transparent 70%),
-        radial-gradient(35rem 30rem at 100% 15%, var(--PEACH), transparent 70%),
-        radial-gradient(40rem 35rem at 50% 100%, var(--MINT), transparent 70%);
+        radial-gradient(40rem 30rem at 0% 0%, var(--BLOB-1), transparent 70%),
+        radial-gradient(35rem 30rem at 100% 15%, var(--BLOB-2), transparent 70%),
+        radial-gradient(40rem 35rem at 50% 100%, var(--BLOB-3), transparent 70%);
     background-attachment: fixed;
     line-height: 1.5;
 }
@@ -128,9 +183,7 @@ h1 {
     padding: 1rem;
     color: var(--BG-FONT-ACCENT);
     /* a little extruded, like the letters are made of clay too */
-    text-shadow:
-        .06em .08em 0 var(--LILAC),
-        .1em .16em .3em var(--SHADE);
+    text-shadow: var(--TITLE-SHADOW);
 }
 
 h2 {
@@ -775,6 +828,40 @@ input[type="button"] {
 .panel {
     padding: 2em;
     background-color: var(--SKY);
+}
+
+/* MARK: STYLE TOGGLE */
+.style-toggle {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    margin-block: .5rem 0;
+    padding: .5em 1.2em .5em .6em;
+    font-size: 1rem;
+    color: var(--BG-FONT);
+    background-color: var(--BG-COLOR-DARK);
+
+    /* a little switch track with a knob that slides over */
+    &::before {
+        content: "";
+        width: 2.6em;
+        height: 1.4em;
+        border-radius: 9999px;
+        background:
+            radial-gradient(circle at 50% 50%, var(--BG-FONT-ACCENT) 55%, transparent 60%)
+            0 50% / 1.4em 1.4em no-repeat,
+            var(--BG-COLOR);
+        box-shadow: var(--CLAY-WELL);
+        transition: background-position .35s var(--EASE);
+    }
+
+    &[aria-pressed="true"]::before {
+        background-position: 100% 50%, 0 0;
+    }
+
+    &[hidden] {
+        display: none;
+    }
 }
 
 .logging {
