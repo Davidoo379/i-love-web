@@ -1,0 +1,23 @@
+---
+title: Day 67
+date: 2026-12-15
+summary: The :is() and :has() selectors in CSS
+tags:
+
+---
+
+<h3>:is() in CSS</h3>
+<p>
+  <code>:is()</code> lets you group selectors so you don't have to repeat
+  yourself. Instead of writing <code>header a, nav a, footer a</code> you can
+  write <code>:is(header, nav, footer) a</code>. It makes long selector lists
+  shorter and easier to read.
+</p>
+<h3>What :has() can do</h3>
+<p>
+  <code>:has()</code> lets you style an element based on what is inside it.
+  For example, <code>.card:has(img)</code> only styles cards that have an
+  image. It works like a parent selector, which CSS did not have before, so you
+  can change a parent when something inside it changes, like a form with an
+  invalid input.
+</p>
